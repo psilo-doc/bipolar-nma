@@ -1,0 +1,43 @@
+# Data files
+*.csv
+*.xlsx
+*.xls
+*.tsv
+
+# Neuroimaging
+*.nii
+*.nii.gz
+*.mgz
+*.mgh
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Results / outputs
+results/
+*.png
+*.pdf
+*.jpg
+*.jpeg
+*.svg
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+*.out
+*.err
