@@ -20,7 +20,7 @@ This repository contains every script used to produce the results in the manuscr
 | `pipeline/step8_relocated_seeds/` | Comparison with randomly relocated seeds: rigid-body relocation of each study's seed set within grey matter (20 per study), matrix implementation of dual regression + one-sample group test (validated against FSL), parcellation, analysis scripts (Tables S12–S13; Figure 3) | §10 |
 | `pipeline/step9_participant_qc/` | Validation of the matrix implementation against FSL; participant-level QC statistic that identified the four excluded HCP participants | §11 |
 | `ale/` | ALE reporting from NiMARE output (`make_rev1_ale_tables_figure.py`: Tables S2–S3, Figure 1, single-study contributions) and the NOS sensitivity regression on the ALE map (`nos_sensitivity_ale_fixed.py`); the ALE run scripts are in `ale/run/` (NiMARE 0.2.2; see `requirements.txt`) | §6 |
-| `v2_audit/` | Re-audit of the included studies (dataset v2): edit tables, `apply_audit_v2.py`, seed builder `seeds_v2.py`, verifier `verify_v2_seeds.py`, ALE input builder `make_nimare_coords_v2.py` (the applied edits are the `v2_edits_*.csv` tables) | §3.4, §5 |
+| `inputs_v2/` | Dataset v2 input builders: `seeds_v2.py` (seed masks from the extracted coordinates and labels), `verify_v2_seeds.py` (geometric and cross-file checks of the seeds), `make_nimare_coords_v2.py` (ALE input), `make_v2_lists.py` (cluster set lists) | §3, §7.1 |
 | `trillium_v2/` | SLURM scripts and set lists used to recompute the changed seed sets and their relocations on Trillium (identity controls on unchanged sets) | §7, §10 |
 | `figures_v2/` | Figures 2 and 3 from the v2 result files | — |
 | `atlases/` | Harvard–Oxford subcortical atlas used for the subcortical read-out | — |
