@@ -1,0 +1,8 @@
+study_id,column,old,new,reason_ref
+Rossi_2013,bd_1_n,13,12,audit §7: two BD-II explicitly stated; convention flagged
+Abe_2016_BD1,mood_stabilzer_n,82,,audit §7: lithium + antiepileptics double-count
+Cao_2023,coordinate_study,1,0,audit §7: region-labelled vertex-wise study
+Redlich_2014,MADRS_mean,3.0,,audit §7: values entered one column over
+Redlich_2014,MADRS_sd,2.7,,audit §7: values entered one column over
+Redlich_2014,YMRS_mean,,3.0,audit §7: Table 1 YMRS 3.0 (2.7)
+Redlich_2014,YMRS_sd,,2.7,audit §7: Table 1 YMRS 3.0 (2.7)

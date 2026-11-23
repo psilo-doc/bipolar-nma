@@ -1,0 +1,4 @@
+4a9f8dfae13ae39c1acfd395233bc52e  SCA_ROIS_v2/Adler_2007_thal/all_peaks.nii.gz
+ae3e8a337b5c958c90541a448dffb380  SCA_ROIS_v2/Woo_2021_all/all_peaks.nii.gz
+d4c4e088509e85882b21030ec3dc72dd  SCA_ROIS_v2_alt/Woo_2021_all_4mm/all_peaks.nii.gz
+5776b5dc6e34785a6fa1ea3836ca32bb  SCA_ROIS_v2_alt/Woo_2021_all_parcel/all_peaks.nii.gz

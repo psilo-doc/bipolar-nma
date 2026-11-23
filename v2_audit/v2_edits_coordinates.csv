@@ -1,0 +1,39 @@
+target,study_id,op,old_x,old_y,old_z,new_x,new_y,new_z,reason_ref
+both,Zhang_2021,replace,51,70,-13,51,-70,-13,audit §1: R middle occipital; y=+70 paper typo
+both,Zhang_2021,replace,33,49,-3,-33,49,-3,audit §1: left superior frontal; x sign paper typo
+both,Adler_2005,replace,-18,17,-62,-18,8,58,audit §1: L SMA; printed TAL z=-53 is a sign typo; TAL (-18;10;53) converted with the Brett transform (z>=0 branch)
+both,Metin_2023,replace,-47,29,45,-47,-29,45,audit §1: L inferior parietal; y sign flipped at extraction
+both,Metin_2023,replace,47,-30,23,-30,23,2,audit §1: L insula; BA column read as x
+both,Adler_2007,replace,-7,-34,35,7,-34,35,audit §1: labelled right posterior cingulate; x mirrored
+both,Abramovic_2016,replace,-54,-33,-28,54,-33,-28,audit §1: supplement lists under right hemisphere; x mirrored
+both,Abramovic_2016,replace,-44,-44,-17,44,-44,-17,audit §1: right hemisphere; x mirrored
+both,Abramovic_2016,replace,-35,34,-15,35,34,-15,audit §1: right hemisphere; x mirrored
+both,Abramovic_2016,replace,-27,45,-12,27,45,-12,audit §1: right hemisphere; x mirrored
+both,Abramovic_2016,replace,-8,37,41,8,37,41,audit §1: right hemisphere; x mirrored
+both,Guo_2021,add,,,,38,36,17,audit §1: R ventral PFC missed
+both,Guo_2021,add,,,,-30,-89,14,audit §1: L cuneus; printed y=89 typo
+both,Tang_2014,drop,-44,16,-4,,,,audit §1: main-text Table 2 insula-ROI analysis; not in whole-brain Table S1
+both,Tang_2014,drop,36,-10,22,,,,audit §1: not in whole-brain Table S1
+both,Tang_2014,drop_one_duplicate,-28,32,8,,,,audit §1: duplicate row
+both,Tang_2014,add,,,,38,62,16,audit §1: Table S1 peak missed
+both,Hatton_2013,keep_only,,,,,,,audit §1: keep 4 rows at the authors' p<.001 threshold: (-26;-71;-1) (54;-25;22) (8;-60;62) (21;-17;62)
+both,Kempton_2009,drop,-19,-17,-10,,,,audit §2: substantia nigra (midbrain)
+both,Wang_2011,drop,32,-30,-34,,,,audit §2: cerebellum
+both,Xiao_2020_euthymia,drop,-18,-9,-9,,,,audit §2: white matter
+both,Xiao_2020_euthymia,drop,-12,60,-12,,,,audit §2: white matter
+both,Xiao_2020_mania,drop,-18,-9,-9,,,,audit §2: white matter
+both,Xiao_2020_mania,drop,-12,60,-12,,,,audit §2: white matter
+both,Miola_2022_BD1,drop,22,-49,22,,,,audit §2: cerebellar culmen / cerebral WM
+both,Yang_2022,drop,3,39,-13,,,,audit §2: shared-regions overlap row; not BD-vs-HC
+both,Lochhead_2004_optimized,drop,-47,-22,31,,,,audit §2: traditional-VBM duplicate
+both,Lochhead_2004_optimized,drop,-21,-16,-28,,,,audit §2: traditional-VBM duplicate
+both,Lochhead_2004_optimized,drop,-4,-11,49,,,,audit §2: cluster extent end-point; not a peak
+both,Eker_2014,drop,-57,-7,37,,,,audit §2: step-2 uncorrected analysis restricted to a priori regions
+with_thal,Rossi_2013,add,,,,-6,-10,14,audit §3: thalamic peak from Supplementary Table 1
+with_thal,Rossi_2013,add,,,,7,-10,12,audit §3: thalamic peak from Supplementary Table 1
+both,Foland_Ross_2011,drop_study,,,,,,,audit §4: ROI permutation design
+both,de_Azevedo_Marques_Perico_2011,drop_study,,,,,,,audit §4: AAL-mask SVC; whole-brain null
+both,Oertel-Knochel_2014,drop_study,,,,,,,audit §4: ROI-masked VBM
+both,Nugent_2006_Medicated,drop_study,,,,,,,audit §4: a priori ROI criterion; whole-brain corrected null
+both,Nugent_2006_Nonmedicated,drop_study,,,,,,,audit §4: a priori ROI criterion; whole-brain corrected null
+both,Brosch_2022,keep_only,,,,,,,audit §4: keep only (46;-36;2) the cluster meeting the authors' cluster-FWE criterion

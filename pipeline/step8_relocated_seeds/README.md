@@ -1,0 +1,24 @@
+# Step 8 — comparison with randomly relocated seeds (Supplementary Methods §10)
+
+Added at revision at a reviewer's request. For each experiment the real seed mask is relocated as a rigid body to a random position
+within cerebral grey matter (20 relocations), run through the identical projection, group test and parcellation, and compared with the
+observed values. All scripts were run on SciNet Trillium (SLURM) against the HCP data; paths are site-specific and left as run.
+
+| Script | Does |
+|---|---|
+| `make_cfg_null_seeds_trillium.py` | Relocates each `all_peaks.nii.gz` (random reflection, rotation 0–360° with ±30° tilts, translation N(brain centre, SD 18 mm)); inverse nearest-neighbour rasterisation; acceptance when the inside-cerebrum share is within 3 points and the grey-matter (≥ 0.10) share within 10 points of the original mask; 20 relocations per experiment, written as `NULLC<r>_<study>/all_peaks.nii.gz`; seeded RNG. Masks in `cfg_masks/`. |
+| `null_sca_participant.py` | Per HCP participant: dual-regression stages 1–2 for every seed set at once (seed time series = Σ_seed x − (n_s/V)·Σ_all x over the participant's non-zero-variance mask; voxel-wise correlation → t (df T−2) → Z), accumulating per-voxel Σ and Σ² for the one-sample group test. `nifti_io.py` (NIfTI reader/writer, NumPy only) and `t2z_exact.py` (exact t→Z for any |t|, as FSL `T2z`) are its dependencies. |
+| `combine_null.py` | One-sample group t from the accumulated sums (identical to FSL `randomise -1` tstat1); `--exclude` subtracts the contributions of the excluded participants (step 9) and reduces N; writes `<set>_randomise_tstat1.nii.gz` in the step-6 layout. |
+| `run_null_cfg_full.sh` | One SLURM job as first run (428 participants): seeds → participant pass → combine → step-6 parcellation → `extract_subcortical_HO.py`. |
+| `parcellation_cluster_abs_df423.sh`, `parcellation_cluster_signed_df423.sh` | The step-6 scripts with `ttoz` df 423 (the only change), used for the final parcellation of every set after the exclusion (below). |
+| `extract_subcortical_HO.py` | Harvard–Oxford subcortical read-out of the group Z-maps (same labels as `fix_subcortical_columns_HO.py`). |
+| `analyse_null.py` | Observed vs relocated-seed values, differences with bootstrap CIs, realisation ranges, studies with \|Z\| ≥ 3 (Table S12; `null_profile_by_realisation.csv` gives the per-relocation profiles). Arguments: results dir, merged CSV, output dir, set-name regex, parcellation suffix (`''`, `_signed`, `_pos`, `_neg`). |
+| `analyse_null_subgroups.py` | Subgroups against their own relocated-seed values and the contrasts on the differences (Table S13); row sets as in `D_table3_permutation.py`. |
+| `make_figure3_null.py`, `make_figureS2_realisations.py` | Figure 3; per-relocation profile plot (not included in the published supplement). |
+
+**Sequence as executed.** (1) `run_null_cfg_full.sh` generated the 2,500 relocated seed sets (`manifest_r<r>.csv` records volume, tissue shares, tries and tier per set) and accumulated the per-participant sums for all 428 participants. (2) After the four participants were identified (step 9), their contributions were recomputed for every set and subtracted: `combine_null.py <ref> <roi> <list> partials/*.npz --exclude four_sets.npz` (N = 424; per-set N reduced further for participants whose mask held no seed voxel). (3) Every set, real and relocated, was re-parcellated with the df-423 scripts (`|Z|` for all sets; signed, positive and negative for the real sets and the signed for the relocated sets) and read out with `extract_subcortical_HO.py` (suffix `_signed` for the signed maps). (4) `analyse_null.py` / `analyse_null_subgroups.py` on the Mac. In the configuration-preserving family reported in the paper (NULLC) no relocated set fell below N = 400 (one set, NULLC5_Tost_BD_whole, lost seven participants and was kept with N = 417); `exclude_sets.txt` lists the two low-N sets of the superseded grey-matter-prior family (NULLG), which is not reported. Dataset v2 (November 2026): 620 relocated sets regenerated for the 31 studies whose seeds changed (`../../trillium_v2/`), 1,760 reused; acceptance tiers for all 2,380 sets are in `../../data/relocation_manifest_2380.csv` (2,363 full rotation, 11 reduced rotation, 6 widened tolerances).
+
+Validation of the matrix implementation against FSL is in `../step9_participant_qc/` (`validate_two.sh`, `validate_variants.py`, `t2z_fsl_probe.py`).
+The real seed sets were run through the same code (`NUMPY_<study>`) and reproduce the submitted FSL values exactly on the 428-participant data
+(119 of 121 studies; the two exceptions differ only because FSL dropped a participant with an undefined map); the N = 424 group maps of the
+real seed sets in the revision were produced with this implementation (`combine_null.py --exclude`) and parcellated with the step-6 scripts.

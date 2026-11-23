@@ -1,0 +1,16 @@
+et_xmlfile==2.0.0
+nibabel==5.4.2
+numpy==2.4.4
+openpyxl==3.1.5
+packaging==26.3
+pandas==3.0.2
+patsy==1.0.2
+python-dateutil==3.0.0
+scipy==1.17.1
+six==1.17.0
+statsmodels==0.14.6
+typing_extensions==4.16.0
+tzdata==2026.5
+
+# --- ALE environment (separate venv on the analysis workstation; not in the freeze above) ---
+# nimare==0.2.2  (Python 3.12)

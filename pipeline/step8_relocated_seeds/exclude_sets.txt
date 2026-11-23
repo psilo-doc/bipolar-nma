@@ -1,0 +1,4 @@
+# realisations with participants dropped for an empty seed (combine_null.py nmiss); excluded when N < 400
+NULLG16_Fung_2015 nmiss=416 (N=8)
+NULLG14_Watson_2012 nmiss=249 (N=175)
+# kept: NULLB13_Tu_2024 nmiss=1; NULLC5_Tost_BD_whole nmiss=7
